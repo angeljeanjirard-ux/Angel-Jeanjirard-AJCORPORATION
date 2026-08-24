@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angel Jeanjirard / AJ Corporation — Réalisateur & producteur audiovisuel</title>
+<meta name="description" content="Angel Jeanjirard / AJ Corporation, réalisateur et producteur audiovisuel. Télévision, réseaux sociaux, portraits, reportages, cinéma. Formats horizontaux et verticaux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#121009;
+    --bg-soft:#181510;
+    --panel:#1D1912;
+    --panel-2:#241F17;
+    --line: rgba(242,237,227,0.10);
+    --line-strong: rgba(242,237,227,0.22);
+    --text:#F2EDE3;
+    --text-dim:#A79A85;
+    --text-dimmer:#7A6F5E;
+    --amber:#C59913;
+    --amber-soft:#9C7A10;
+    --teal:#3E6E67;
+    --teal-light:#5A938B;
+    --rec:#C4453B;
+    --radius: 2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Montserrat',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--amber); color:#14120F;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .mono{font-family:'Bebas Neue',sans-serif;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 32px;}
+  @media(max-width:640px){.wrap{padding:0 20px;}}
+
+  h1,h2,h3,h4{font-family:'Bebas Neue',sans-serif; letter-spacing:0.02em; font-weight:400; text-transform:uppercase;}
+
+  .eyebrow{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--rec); box-shadow:0 0 8px var(--rec); animation:blink 1.6s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.25;}}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:32px 0;
+    background:transparent;
+    border-bottom:1px solid transparent;
+    transition:background .35s ease, border-color .35s ease, padding .35s ease;
+  }
+  header.solid{
+    background:rgba(18,16,9,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:20px 0;
+  }
+  .nav-row{display:flex; align-items:center; justify-content:space-between;}
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand .rec-badge{
+    width:10px;height:10px;border-radius:50%;background:var(--rec);
+    box-shadow:0 0 10px var(--rec);
+  }
+  .brand-logo{height:76px; width:auto; display:block;}
+  .brand-text{display:flex; flex-direction:column; line-height:1;}
+  .brand-text .name{font-family:'Bebas Neue'; font-size:3rem; letter-spacing:0.05em; white-space:nowrap;}
+  .brand-text .name span{color:var(--amber);}
+  .brand-text .corp{font-family:'Bebas Neue'; font-size:0.95rem; letter-spacing:0.14em; color:var(--text-dimmer); margin-top:4px; white-space:nowrap;}
+  nav.links{display:flex; gap:30px; align-items:center;}
+  nav.links a{
+    font-family:'Bebas Neue'; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--text-dim); position:relative; padding-bottom:4px;
+  }
+  nav.links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--amber);transition:width .25s ease;}
+  nav.links a:hover{color:var(--text);}
+  nav.links a:hover::after{width:100%;}
+  nav.links a.nav-cta{
+    font-family:'Bebas Neue'; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--bg); background:var(--amber); padding:9px 18px; border-radius:var(--radius);
+    border:1px solid var(--amber);
+  }
+  nav.links a.nav-cta:hover{background:transparent; color:var(--amber);}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:24px;height:2px;background:var(--text);}
+  @media(max-width:900px){
+    nav.links{display:none;}
+    .burger{display:flex;}
+    .brand-logo{height:44px;}
+    .brand-text .name{font-size:1.5rem;}
+    .brand-text .corp{font-size:0.55rem;}
+  }
+  @media(max-width:400px){
+    .brand-logo{height:36px;}
+    .brand-text .name{font-size:1.15rem;}
+  }
+
+  /* mobile menu */
+  .mobile-menu{
+    position:fixed; inset:0; background:var(--bg); z-index:150;
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:28px; padding:40px;
+    transform:translateX(100%); transition:transform .35s ease;
+  }
+  .mobile-menu.open{transform:translateX(0);}
+  .mobile-menu a{font-family:'Bebas Neue'; font-size:2.4rem;}
+  .mobile-close{position:absolute; top:24px; right:24px; background:none; border:none; color:var(--text); font-size:1.8rem; cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    padding-top:120px; padding-bottom:60px;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(62,110,103,0.25), transparent 55%),
+      radial-gradient(ellipse at 85% 15%, rgba(232,163,61,0.14), transparent 50%),
+      var(--bg);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: linear-gradient(rgba(242,237,227,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(242,237,227,0.035) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image: radial-gradient(ellipse at 50% 30%, black 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-frame{
+    position:relative; border:1px solid var(--line-strong); padding:60px 44px;
+  }
+  .hero-frame::before, .hero-frame::after,
+  .corner-tl, .corner-br{ }
+  .hero-frame .bracket{position:absolute; width:22px; height:22px; border:2px solid var(--amber);}
+  .b-tl{top:-1px; left:-1px; border-right:none; border-bottom:none;}
+  .b-tr{top:-1px; right:-1px; border-left:none; border-bottom:none;}
+  .b-bl{bottom:-1px; left:-1px; border-right:none; border-top:none;}
+  .b-br{bottom:-1px; right:-1px; border-left:none; border-top:none;}
+
+  .rec-badge-hero{
+    position:absolute; top:26px; right:26px;
+    display:flex; align-items:center; gap:8px;
+    font-family:'Bebas Neue'; font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--rec);
+    padding:7px 12px; border:1px solid rgba(196,69,59,0.4); background:rgba(196,69,59,0.08); border-radius:20px;
+  }
+  .rec-badge-hero .dot{width:7px;height:7px;border-radius:50%;background:var(--rec); box-shadow:0 0 8px var(--rec); animation:blink 1.6s ease-in-out infinite; flex-shrink:0;}
+  @media(max-width:640px){.rec-badge-hero{position:static; display:inline-flex; margin-bottom:20px;}}
+
+  .hero h1{
+    font-size:clamp(3.2rem, 9.5vw, 8.5rem);
+    line-height:0.92;
+    color:var(--text);
+  }
+  .hero h1 em{font-style:normal; color:var(--amber);}
+  .hero-sub{
+    max-width:560px; margin-top:26px; color:var(--text-dim); font-size:1.05rem; line-height:1.7;
+  }
+  .hero-meta{
+    display:flex; gap:40px; margin-top:46px; flex-wrap:wrap;
+  }
+  .hero-meta .item{border-left:2px solid var(--teal); padding-left:14px;}
+  .hero-meta .item .k{font-family:'Bebas Neue'; font-size:0.68rem; letter-spacing:0.12em; color:var(--text-dimmer); text-transform:uppercase;}
+  .hero-meta .item .v{font-family:'Bebas Neue'; font-size:1.6rem; margin-top:2px;}
+
+  .hero-actions{display:flex; gap:16px; margin-top:44px; flex-wrap:wrap;}
+  .btn{
+    font-family:'Bebas Neue'; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase;
+    padding:15px 28px; border-radius:var(--radius); display:inline-flex; align-items:center; gap:10px;
+    border:1px solid var(--line-strong); transition:all .25s ease;
+  }
+  .btn-primary{background:var(--amber); color:var(--bg); border-color:var(--amber);}
+  .btn-primary:hover{background:transparent; color:var(--amber);}
+  .btn-ghost{color:var(--text); }
+  .btn-ghost:hover{border-color:var(--text); background:rgba(242,237,227,0.04);}
+
+  /* format tag pill */
+  .fmt{
+    font-family:'Bebas Neue'; font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase;
+    padding:3px 8px; border:1px solid var(--line-strong); border-radius:20px; color:var(--text-dim);
+  }
+  .fmt.v{color:var(--teal-light); border-color:var(--teal);}
+  .fmt.h{color:var(--amber); border-color:var(--amber-soft);}
+
+  /* ---------- LOGO / DIFFUSEURS STRIP ---------- */
+  .strip{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:22px 0; background:var(--bg-soft);
+  }
+  .strip-inner{display:flex; align-items:center; gap:46px; overflow-x:auto; scrollbar-width:none;}
+  .strip-inner::-webkit-scrollbar{display:none;}
+  .strip-label{font-family:'Bebas Neue'; font-size:0.68rem; letter-spacing:0.12em; color:var(--text-dimmer); text-transform:uppercase; white-space:nowrap;}
+  .strip img{height:26px; width:auto; filter:grayscale(1) brightness(1.6) contrast(0.9); opacity:0.75; transition:opacity .2s ease;}
+  .strip img:hover{opacity:1;}
+  .strip-name{font-family:'Bebas Neue'; font-size:0.85rem; letter-spacing:0.05em; color:var(--text-dim); white-space:nowrap;}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:120px 0;}
+  @media(max-width:640px){section{padding:80px 0;}}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:56px; flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(2.4rem,5vw,3.6rem);}
+  .section-head p{max-width:420px; color:var(--text-dim); font-size:0.95rem;}
+  #poles .section-head{flex-direction:column; align-items:center; text-align:center;}
+  #poles .section-head p{text-align:center; max-width:520px;}
+
+  /* ---------- SERVICES (POLES) ---------- */
+  .poles{display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media(max-width:1100px){.poles{grid-template-columns:repeat(3,1fr);}}
+  @media(max-width:560px){.poles{grid-template-columns:1fr;}}
+  .pole{background:var(--panel); padding:34px 26px; min-height:230px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; transition:background .25s ease; text-align:center;}
+  .pole:hover{background:var(--panel-2);}
+  .pole .num{font-family:'Bebas Neue'; font-size:0.72rem; color:var(--text-dimmer);}
+  .pole h3{font-size:1.5rem; line-height:1.15; margin-top:20px; color:var(--text); min-height:2.3em; display:flex; align-items:center; justify-content:center;}
+  .pole p{font-size:0.85rem; color:var(--text-dim); margin-top:12px;}
+
+  /* ---------- PROJECTS / VIEWFINDER GRID ---------- */
+  .filters{display:flex; gap:10px; margin-bottom:40px; flex-wrap:wrap;}
+  .filter-btn{
+    font-family:'Bebas Neue'; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;
+    padding:10px 18px; border:1px solid var(--line-strong); border-radius:20px; color:var(--text-dim); cursor:pointer; background:transparent;
+    transition:all .2s ease;
+  }
+  .filter-btn.active, .filter-btn:hover{border-color:var(--amber); color:var(--amber);}
+
+  .grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:18px; grid-auto-flow:dense;
+  }
+  @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr;}}
+
+  .card{
+    position:relative; overflow:hidden; border:1px solid var(--line-strong); background:var(--panel);
+    display:block; cursor:pointer;
+  }
+  .card.horizontal{grid-column:span 2; aspect-ratio:16/9;}
+  .card.vertical{grid-column:span 1; aspect-ratio:9/16;}
+  @media(max-width:980px){ .card.horizontal{grid-column:span 2;} .card.vertical{grid-column:span 1;} }
+  @media(max-width:560px){ .card.horizontal, .card.vertical{grid-column:span 1; aspect-ratio:16/10;} }
+
+  .card img{width:100%; height:100%; object-fit:cover; filter:saturate(0.85) brightness(0.72); transition:transform .5s ease, filter .5s ease;}
+  .card:hover img{transform:scale(1.06); filter:saturate(1) brightness(0.5);}
+  .card .bracket{position:absolute; width:16px; height:16px; border:2px solid rgba(242,237,227,0.55); opacity:0; transition:opacity .25s ease;}
+  .card:hover .bracket{opacity:1; border-color:var(--amber);}
+  .card .overlay{
+    position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; padding:16px;
+    background:linear-gradient(180deg, rgba(18,16,9,0.05) 0%, rgba(18,16,9,0.05) 40%, rgba(18,16,9,0.92) 100%);
+  }
+  .card .top-row{display:flex; justify-content:space-between; align-items:flex-start;}
+  .card .cat{font-family:'Bebas Neue'; font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--amber); background:rgba(18,16,9,0.55); padding:4px 8px;}
+  .card .play{
+    width:38px; height:38px; border-radius:50%; border:1px solid rgba(242,237,227,0.5);
+    display:flex; align-items:center; justify-content:center; opacity:0; transform:scale(0.85);
+    transition:all .25s ease; align-self:center; margin:auto;
+  }
+  .card:hover .play{opacity:1; transform:scale(1); border-color:var(--amber);}
+  .card .play svg{width:12px; height:12px; fill:var(--text); margin-left:2px;}
+  .card .bottom{}
+  .card .bottom .tc{font-family:'Bebas Neue'; font-size:0.62rem; color:var(--text-dimmer); margin-bottom:6px;}
+  .card .bottom h4{font-size:1.15rem; color:var(--text); line-height:1.1;}
+  .card .bottom .desc{font-size:0.76rem; color:var(--text-dim); margin-top:6px; max-width:90%;}
+
+  /* ---------- INSTAGRAM CTA ---------- */
+  .insta-block{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;
+  }
+  @media(max-width:900px){.insta-block{grid-template-columns:1fr; gap:40px;}}
+  .insta-frame{
+    position:relative; aspect-ratio:4/5; border:1px solid var(--line-strong);
+    overflow:hidden;
+    background:var(--panel);
+  }
+  .insta-video{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    filter:saturate(0.9) brightness(0.62);
+  }
+  .insta-video-overlay{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:10px;
+    padding:0 24px 34px; text-align:center;
+    background:linear-gradient(180deg, rgba(18,16,9,0) 45%, rgba(18,16,9,0.9) 100%);
+  }
+  .insta-frame .bracket{position:absolute; width:22px; height:22px; border:2px solid var(--amber); z-index:2;}
+  .insta-icon{color:var(--amber);}
+  .insta-handle{font-family:'Bebas Neue'; font-size:1.8rem; letter-spacing:0.04em; color:var(--text);}
+  .insta-sub{font-size:0.62rem; letter-spacing:0.12em; color:var(--text-dimmer);}
+
+  /* ---------- REEL (legacy, kept for reference elsewhere) ---------- */
+  .reel{position:relative; border:1px solid var(--line-strong); background:#000;}
+  .reel-frame{position:relative; aspect-ratio:16/9; width:100%; overflow:hidden;}
+  .reel-frame iframe{position:absolute; inset:0; width:100%; height:100%;}
+  .reel-caption{
+    display:flex; justify-content:space-between; align-items:center; padding:18px 22px; border-top:1px solid var(--line);
+    background:var(--panel); flex-wrap:wrap; gap:10px;
+  }
+  .reel-caption .l{font-family:'Bebas Neue'; font-size:0.72rem; color:var(--text-dim);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start;}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr; gap:40px;}}
+  .about-grid p{color:var(--text-dim); margin-bottom:18px; font-size:0.98rem; line-height:1.75;}
+  .about-grid strong{color:var(--text); font-weight:600;}
+  .credit-list{border-top:1px solid var(--line);}
+  .credit-row{
+    display:flex; justify-content:space-between; padding:18px 0; border-bottom:1px solid var(--line); gap:16px;
+  }
+  .credit-row .name{font-family:'Bebas Neue'; font-size:1.3rem;}
+  .credit-row .role{font-family:'Bebas Neue'; font-size:0.72rem; color:var(--text-dimmer); text-align:right; max-width:55%;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  @media(max-width:900px){.contact-wrap{grid-template-columns:1fr;}}
+  .contact-info .big{font-size:clamp(2rem,4vw,2.8rem); margin-bottom:20px;}
+  .contact-line{display:flex; align-items:center; gap:14px; margin-bottom:16px; color:var(--text-dim); font-size:0.95rem;}
+  .contact-line .k{font-family:'Bebas Neue'; color:var(--text-dimmer); font-size:0.7rem; text-transform:uppercase; width:90px; flex-shrink:0;}
+  .social-row{display:flex; gap:14px; margin-top:30px;}
+  .social-row a{
+    width:42px; height:42px; border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center;
+    font-family:'Bebas Neue'; font-size:0.7rem;
+  }
+  .social-row a:hover{border-color:var(--amber); color:var(--amber);}
+
+  form{display:flex; flex-direction:column; gap:18px;}
+  .field{display:flex; flex-direction:column; gap:8px;}
+  .field label{font-family:'Bebas Neue'; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dimmer);}
+  .field input, .field select, .field textarea{
+    background:var(--panel); border:1px solid var(--line-strong); color:var(--text); padding:14px 16px; font-family:'Montserrat'; font-size:0.92rem;
+    border-radius:var(--radius);
+  }
+  .field textarea{resize:vertical; min-height:110px;}
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--amber);}
+  .submit-btn{
+    align-self:flex-start; margin-top:6px; background:var(--amber); color:var(--bg); border:none; padding:15px 32px;
+    font-family:'Bebas Neue'; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; border-radius:var(--radius);
+    transition:all .2s ease;
+  }
+  .submit-btn:hover{background:var(--teal-light);}
+  .form-note{font-size:0.78rem; color:var(--text-dimmer); margin-top:12px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line); padding:44px 0; background:var(--bg-soft);}
+  .foot-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  .foot-row .mono{font-size:0.72rem; color:var(--text-dimmer);}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.show{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap nav-row">
+    <div class="brand">
+      <img src="aj-logo-full.png" alt="Logo AJ Corporation" class="brand-logo">
+      <div class="brand-text">
+        <div class="name">ANGEL <span>JEANJIRARD</span></div>
+        <div class="corp">AJ CORPORATION</div>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="#instagram">Instagram</a>
+      <a href="#poles">Activités</a>
+      <a href="#projets">Projets</a>
+      <a href="#contact" class="nav-cta">Un projet ?</a>
+    </nav>
+    <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Fermer le menu">✕</button>
+  <a href="#instagram">Instagram</a>
+  <a href="#poles">Activités</a>
+  <a href="#projets">Projets</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-frame">
+      <span class="bracket b-tl"></span><span class="bracket b-tr"></span>
+      <span class="bracket b-bl"></span><span class="bracket b-br"></span>
+      <div class="rec-badge-hero">
+        <span class="dot"></span> <span class="mono" id="timecode">REC 00:00:00:00</span>
+      </div>
+      <div class="eyebrow">RÉALISATEUR / PRODUCTEUR</div>
+      <h1>ANGEL<br><em>JEANJIRARD</em></h1>
+      <p class="hero-sub">La polyvalence, voilà ce qui me démarque. En 2026, l'audiovisuel français est un secteur ultra concurrentiel, donc comment sortir du lot parmi tous ces très bons vidéastes, producteurs, monteurs, étalonneurs… Il faut savoir tout faire, il faut être multitâche, et enfin être flexible. <strong style="color:var(--text);">Et c'est cela que vous cherchez !</strong></p>
+      <div class="hero-meta">
+        <div class="item"><div class="k">Rôle</div><div class="v">Réalisateur, Producteur, Monteur</div></div>
+      </div>
+      <div class="hero-actions">
+        <a href="#projets" class="btn btn-primary">Voir les productions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFUSEURS STRIP -->
+<div class="strip">
+  <div class="wrap strip-inner">
+    <span class="strip-label">Ils nous font confiance —</span>
+    <img src="mieux-logo.jpg" alt="Mieux, média santé" style="height:34px; border-radius:50%;">
+    <img src="https://static.wixstatic.com/media/49863e_e00da5acd06847e3a3bd4d9d370b2032~mv2.jpg" alt="CNEWS">
+    <img src="https://static.wixstatic.com/media/49863e_e6d5e61cdf394bb3a31cae76b58a159f~mv2.png" alt="C8">
+    <img src="https://static.wixstatic.com/media/49863e_df5bb1b6da1448319cafb5011014851b~mv2.jpg" alt="France 3 Bourgogne">
+    <img src="bsmart-logo.png" alt="B Smart" style="height:20px; filter:invert(1);">
+    <img src="sqooltv-logo.jpg" alt="SQOOL TV">
+    <img src="trt-francais-logo.jpg" alt="TRT Français" style="height:34px; border-radius:50%;">
+  </div>
+</div>
+
+<!-- INSTAGRAM CTA -->
+<section id="instagram" style="padding-top:100px; padding-bottom:100px;">
+  <div class="wrap">
+    <div class="insta-block reveal">
+      <div class="insta-text">
+        <div class="eyebrow"><span class="dot"></span> 01 — À VOIR EN CE MOMENT</div>
+        <h2>Le vrai showreel,<br>c'est sur Instagram.</h2>
+        <p class="hero-sub" style="margin-top:20px;">Tournages, coulisses, formats verticaux et horizontaux publiés au fil de l'eau — c'est là que ça se passe en ce moment, avant même que ça arrive sur le site.</p>
+        <a href="https://www.instagram.com/angel_jjrd/" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:32px;">
+          Voir @angel_jjrd sur Instagram
+        </a>
+      </div>
+      <div class="insta-frame">
+        <span class="bracket b-tl"></span><span class="bracket b-tr"></span>
+        <span class="bracket b-bl"></span><span class="bracket b-br"></span>
+        <video class="insta-video" src="insta-preview.mp4" poster="insta-preview-poster.jpg" autoplay muted loop playsinline></video>
+        <div class="insta-video-overlay">
+          <div class="insta-icon">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="4.5"/>
+              <circle cx="17.3" cy="6.7" r="1"/>
+            </svg>
+          </div>
+          <div class="insta-handle">@angel_jjrd</div>
+          <div class="insta-sub mono">DERNIERS TOURNAGES · STORIES · REELS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POLES / SERVICES -->
+<section id="poles">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> 02 — ACTIVITÉS</div>
+        <h2>Cinq pôles<br>fondamentaux.</h2>
+      </div>
+      <p>De la production au montage en passant par la régie, voici 5 pôles qui couvrent l'audiovisuel.</p>
+    </div>
+    <div class="poles reveal">
+      <div class="pole">
+        <div class="num mono">01</div>
+        <div>
+          <h3>Télévision</h3>
+          <p>Réalisation en régie, mélangeur, éclairage et cadrage pour des émissions diffusées sur plusieurs chaînes nationales.</p>
+        </div>
+      </div>
+      <div class="pole">
+        <div class="num mono">02</div>
+        <div>
+          <h3>Réseaux sociaux</h3>
+          <p>Formats courts et verticaux pensés pour Instagram et TikTok — reportages, capsules et contenus diffusés pour des médias.</p>
+        </div>
+      </div>
+      <div class="pole">
+        <div class="num mono">03</div>
+        <div>
+          <h3>Émissions &amp; reportages</h3>
+          <p>De la ligne éditoriale au tournage jusqu'à la diffusion — conception complète d'émissions et reportages de terrain.</p>
+        </div>
+      </div>
+      <div class="pole">
+        <div class="num mono">04</div>
+        <div>
+          <h3>Cinéma &amp; clips</h3>
+          <p>Courts-métrages et clips musicaux : image, lumière et réalisation au service d'une écriture visuelle plus libre.</p>
+        </div>
+      </div>
+      <div class="pole">
+        <div class="num mono">05</div>
+        <div>
+          <h3>Podcast</h3>
+          <p>Podcasts filmés de A à Z — captation multicaméra, réalisation et montage pour une diffusion YouTube et réseaux.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projets">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> 03 — PRODUCTIONS</div>
+        <h2>Le fil de<br>production.</h2>
+      </div>
+      <p>Une sélection de tournages récents, du format vertical pensé mobile au format large diffusé à l'antenne.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="all">Tout</button>
+      <button class="filter-btn" data-filter="horizontal">16:9 — Écran large</button>
+      <button class="filter-btn" data-filter="vertical">9:16 — Vertical</button>
+    </div>
+
+    <div class="grid reveal" id="projectGrid">
+
+      <a class="card horizontal" data-format="horizontal" href="https://www.youtube.com/watch?v=2kF_25RJ6e8" target="_blank" rel="noopener">
+        <img src="mieux-rencontres-eco.jpg" alt="Rencontres Économiques d'Aix-en-Provence, pour Mieux" loading="lazy">
+        <span class="bracket" style="top:10px;left:10px;border-right:none;border-bottom:none;"></span>
+        <span class="bracket" style="bottom:10px;right:10px;border-left:none;border-top:none;"></span>
+        <div class="overlay">
+          <div class="top-row"><span class="cat mono">Prestataire technique</span><span class="fmt h">16:9</span></div>
+          <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="bottom">
+            <div class="tc mono">MIEUX · PRESTATAIRE TECHNIQUE COMPLET</div>
+            <h4>Rencontres Économiques d'Aix-en-Provence</h4>
+            <p class="desc">Reportage pour Mieux — prestation technique complète sur le terrain.</p>
+          </div>
+        </div>
+      </a>
+
+      <a class="card horizontal" data-format="horizontal" href="https://www.youtube.com/watch?v=6iDZOyg9AWs" target="_blank" rel="noopener">
+        <img src="tirages-pompettes-thomas-huchon.jpg" alt="Tirages Pompettes avec Thomas Huchon" loading="lazy">
+        <span class="bracket" style="top:10px;left:10px;border-right:none;border-bottom:none;"></span>
+        <span class="bracket" style="bottom:10px;right:10px;border-left:none;border-top:none;"></span>
+        <div class="overlay">
+          <div class="top-row"><span class="cat mono">Podcast</span><span class="fmt h">16:9</span></div>
+          <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="bottom">
+            <div class="tc mono">YOUTUBE · @TIRAGESPOMPETTES</div>
+            <h4>Tirages Pompettes — Thomas Huchon</h4>
+            <p class="desc">Podcast filmé qui mélange tarot et apéro — production complète.</p>
+          </div>
+        </div>
+      </a>
+
+      <a class="card vertical" data-format="vertical" href="https://www.youtube.com/watch?v=w0LN4NaQToQ" target="_blank" rel="noopener">
+        <img src="reseaux-sociaux-short.jpg" alt="Format court vertical pour les réseaux sociaux" loading="lazy">
+        <span class="bracket" style="top:10px;left:10px;border-right:none;border-bottom:none;"></span>
+        <span class="bracket" style="bottom:10px;right:10px;border-left:none;border-top:none;"></span>
+        <div class="overlay">
+          <div class="top-row"><span class="cat mono">Réseaux sociaux</span><span class="fmt v">9:16</span></div>
+          <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="bottom">
+            <div class="tc mono">YOUTUBE SHORTS</div>
+            <h4>Palindrome</h4>
+            <p class="desc">Format qui échange les rôles entre invité et présentateur novice.</p>
+          </div>
+        </div>
+      </a>
+
+      <a class="card vertical" data-format="vertical" href="https://www.instagram.com/p/C0_2-f5MWDl/" target="_blank" rel="noopener">
+        <img src="trt-france-blurred.jpg" alt="Reportage pour TRT France, manifestation de soutien à la Palestine à Paris" loading="lazy">
+        <span class="bracket" style="top:10px;left:10px;border-right:none;border-bottom:none;"></span>
+        <span class="bracket" style="bottom:10px;right:10px;border-left:none;border-top:none;"></span>
+        <div class="overlay">
+          <div class="top-row"><span class="cat mono">Reportage</span><span class="fmt v">9:16</span></div>
+          <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="bottom">
+            <div class="tc mono">INSTAGRAM · TRT FRANCE</div>
+            <h4>Reportages réguliers</h4>
+            <p class="desc">Premier contrat entrepreneur, diffusion Instagram pour TRT France.</p>
+          </div>
+        </div>
+      </a>
+
+      <a class="card horizontal" data-format="horizontal" href="https://www.youtube.com/watch?v=M-gZQtreUEw" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/49863e_8548539b03d24f28a83829354b1c3066~mv2.jpeg" alt="The Gate, court-métrage" loading="lazy">
+        <span class="bracket" style="top:10px;left:10px;border-right:none;border-bottom:none;"></span>
+        <span class="bracket" style="bottom:10px;right:10px;border-left:none;border-top:none;"></span>
+        <div class="overlay">
+          <div class="top-row"><span class="cat mono">Cinéma</span><span class="fmt h">16:9</span></div>
+          <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="bottom">
+            <div class="tc mono">PREMIÈRE RÉALISATION</div>
+            <h4>The Gate</h4>
+            <p class="desc">Court-métrage réalisé dans le cadre des 48h du cinéma, organisées par la classe Alpha de l'INA.</p>
+          </div>
+        </div>
+      </a>
+
+      <a class="card horizontal" data-format="horizontal" href="https://www.youtube.com/watch?v=TAzNpq-5yek" target="_blank" rel="noopener">
+        <img src="airb-flow-hors-serie.jpg" alt="Air'B &amp; Flow, hors-série" loading="lazy">
+        <span class="bracket" style="top:10px;left:10px;border-right:none;border-bottom:none;"></span>
+        <span class="bracket" style="bottom:10px;right:10px;border-left:none;border-top:none;"></span>
+        <div class="overlay">
+          <div class="top-row"><span class="cat mono">Cinéma</span><span class="fmt h">16:9</span></div>
+          <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="bottom">
+            <div class="tc mono">HORS-SÉRIE</div>
+            <h4>Air'B &amp; Flow</h4>
+            <p class="desc">Clip réalisé pour l'épisode hors-série Air'B &amp; Flow.</p>
+          </div>
+        </div>
+      </a>
+
+      <a class="card horizontal" data-format="horizontal" href="https://www.facebook.com/352607535221535/videos/403448075171311" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/49863e_0d93a5443e544689867a79d70ef7d59f~mv2.png" alt="Portrait de Guacolda Tua" loading="lazy">
+        <span class="bracket" style="top:10px;left:10px;border-right:none;border-bottom:none;"></span>
+        <span class="bracket" style="bottom:10px;right:10px;border-left:none;border-top:none;"></span>
+        <div class="overlay">
+          <div class="top-row"><span class="cat mono">Portrait</span><span class="fmt h">16:9</span></div>
+          <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="bottom">
+            <div class="tc mono">INA · CLASSE ALPHA</div>
+            <h4>Guacolda Tua</h4>
+            <p class="desc">Portrait d'artiste, gagnante d'un concours d'arts graphiques.</p>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> 04 — CONTACT</div>
+        <h2>On tourne<br>quand ?</h2>
+      </div>
+      <p>Télé, réseaux sociaux, portrait ou clip — décrivez votre projet, je reviens vers vous rapidement.</p>
+    </div>
+    <div class="contact-wrap reveal">
+      <div class="contact-info">
+        <div class="contact-line"><span class="k mono">Téléphone</span><a href="tel:0777043997">07 77 04 39 97</a></div>
+        <div class="contact-line"><span class="k mono">Réponse</span><span>Sous 48h ouvrées</span></div>
+        <div class="social-row">
+          <a href="https://www.instagram.com/angel_jjrd/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://www.youtube.com/@ajcorpk" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+          <a href="https://www.linkedin.com/in/angel-jeanjirard-70348b267/" target="_blank" rel="noopener" aria-label="LinkedIn">IN</a>
+        </div>
+      </div>
+      <form id="contactForm" action="https://formsubmit.co/angel.jeanjirard@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Nouvelle demande de projet — site Angel Jeanjirard">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <div class="field">
+          <label for="name">Nom</label>
+          <input type="text" id="name" name="Nom" required placeholder="Votre nom">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="Email" required placeholder="vous@exemple.com">
+        </div>
+        <div class="field">
+          <label for="type">Type de projet</label>
+          <select id="type" name="Type de projet">
+            <option>Télévision</option>
+            <option>Contenu réseaux sociaux</option>
+            <option>Portrait</option>
+            <option>Émission / reportage</option>
+            <option>Cinéma / clip</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="Message" placeholder="Parlez-nous de votre projet, du format souhaité, des délais…"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Envoyer le message</button>
+        <p class="form-note">En soumettant ce formulaire, vous acceptez d'être recontacté par Angel Jeanjirard au sujet de votre demande.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="brand">
+      <img src="aj-logo-full.png" alt="Logo AJ Corporation" class="brand-logo" style="height:26px;">
+      <div class="brand-text" style="font-size:0.95rem;">
+        <div class="name" style="font-size:1rem;">ANGEL <span>JEANJIRARD</span></div>
+        <div class="corp">AJ CORPORATION</div>
+      </div>
+    </div>
+    <span class="mono">© 2026 Angel Jeanjirard / AJ Corporation. Tous droits réservés.</span>
+    <span class="mono">Réalisateur / Producteur</span>
+  </div>
+</footer>
+
+<script>
+  // header solid on scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', ()=>{
+    header.classList.toggle('solid', window.scrollY > 40);
+  });
+
+  // mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  burger.addEventListener('click', ()=> mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', ()=> mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=> mobileMenu.classList.remove('open')));
+
+  // timecode ticker
+  const tc = document.getElementById('timecode');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion){
+    let frames = 0, secs=0, mins=0, hrs=0;
+    setInterval(()=>{
+      frames++;
+      if(frames>=25){frames=0; secs++;}
+      if(secs>=60){secs=0; mins++;}
+      if(mins>=60){mins=0; hrs++;}
+      const p = n => String(n).padStart(2,'0');
+      tc.textContent = `REC ${p(hrs)}:${p(mins)}:${p(secs)}:${p(frames)}`;
+    }, 40);
+  }
+
+  // filters
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#projectGrid .card');
+  filterBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      filterBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(c=>{
+        c.style.display = (f==='all' || c.dataset.format===f) ? '' : 'none';
+      });
+    });
+  });
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+
+  // contact form — real submission via FormSubmit (no backend needed)
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const form = this;
+    const btn = form.querySelector('.submit-btn');
+    const original = btn.textContent;
+    btn.textContent = 'Envoi en cours…';
+    btn.disabled = true;
+
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    })
+    .then(res => {
+      if (res.ok) {
+        btn.textContent = 'Message envoyé ✓';
+        form.reset();
+      } else {
+        btn.textContent = "Erreur — réessayez";
+      }
+    })
+    .catch(() => {
+      btn.textContent = "Erreur — réessayez";
+    })
+    .finally(() => {
+      setTimeout(()=>{ btn.textContent = original; btn.disabled = false; }, 2600);
+    });
+  });
+</script>
+
+</body>
+</html>
